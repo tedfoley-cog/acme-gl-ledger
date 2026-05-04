@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DB2 Connection Definitions
+  Used by COBOL programs (via DSNAOINI) and Java services.
+  Referenced by Tidal job agents ZOS_PROD1 and UNIX_RPT01.
+-->
+<connections>
+  <connection name="GLDB">
+    <host>db2prod.acme-corp.internal</host>
+    <port>50000</port>
+    <database>GLDB</database>
+    <schema>ACME</schema>
+    <subsystem>DB2P</subsystem>
+    <location>DB2PROD1</location>
+    <plan>GLPLAN01</plan>
+    <description>General Ledger production database — DB2 for z/OS v12</description>
+  </connection>
+
+  <connection name="ACCTDB">
+    <host>db2prod.acme-corp.internal</host>
+    <port>50000</port>
+    <database>ACCTDB</database>
+    <schema>ACME</schema>
+    <subsystem>DB2P</subsystem>
+    <location>DB2PROD1</location>
+    <plan>ACCTPLAN01</plan>
+    <description>Account transaction database — staging for daily extract</description>
+  </connection>
+
+  <connection name="GLDB_READONLY">
+    <host>db2rpt.acme-corp.internal</host>
+    <port>50000</port>
+    <database>GLDB</database>
+    <schema>ACME</schema>
+    <subsystem>DB2R</subsystem>
+    <location>DB2RPT01</location>
+    <description>GL read replica — used by GL_REPORT_DAILY and inquiry service</description>
+  </connection>
+</connections>
